@@ -4,7 +4,7 @@ import { skorGpu, skorProsesor } from "./skor";
 export type Laptop = {
   id: number;
   nama: string;
-  hargaInr: number;
+  hargaRp: number;
   ramGb: number;
   penyimpananGb: number;
   resolusiPiksel: number;
@@ -28,7 +28,7 @@ function keNilai(l: Laptop): Nilai | null {
   const gpu = skorGpu(l.gpu);
   if (prosesor === null || gpu === null) return null;
   return {
-    harga: l.hargaInr,
+    harga: l.hargaRp,
     ram: l.ramGb,
     penyimpanan: l.penyimpananGb,
     prosesor,
@@ -37,14 +37,14 @@ function keNilai(l: Laptop): Nilai | null {
   };
 }
 
-/** Saring menurut anggaran (dalam INR), lalu rangking dengan SAW. */
+/** Saring menurut anggaran (dalam rupiah), lalu rangking dengan SAW. */
 export function hitungSaw<T extends Laptop>(
   daftar: T[],
   bobot: Bobot,
-  anggaranInr: number,
+  anggaranRp: number,
 ): Hasil<T>[] {
   const lolos = daftar.flatMap((laptop) => {
-    if (laptop.hargaInr > anggaranInr) return [];
+    if (laptop.hargaRp > anggaranRp) return [];
     const nilai = keNilai(laptop);
     return nilai ? [{ laptop, nilai }] : [];
   });
@@ -73,7 +73,7 @@ export function hitungSaw<T extends Laptop>(
       .sort(
         (a, b) =>
           Number(b.v.toFixed(10)) - Number(a.v.toFixed(10)) ||
-          a.laptop.hargaInr - b.laptop.hargaInr ||
+          a.laptop.hargaRp - b.laptop.hargaRp ||
           a.laptop.id - b.laptop.id,
       )
   );

@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { BOBOT, type Profil } from "@/lib/bobot";
 import { ambilLaptop } from "@/lib/data";
+import { TANGGAL_KURS, KURS_INR_KE_IDR } from "@/lib/kurs";
 import { hitungSaw } from "@/lib/saw";
 
 const LABEL_PROFIL: Record<Profil, string> = {
@@ -12,6 +13,11 @@ const LABEL_PROFIL: Record<Profil, string> = {
 type Params = Promise<{ [key: string]: string | string[] | undefined }>;
 
 const angka = new Intl.NumberFormat("id-ID");
+const rupiah = new Intl.NumberFormat("id-ID", {
+  style: "currency",
+  currency: "IDR",
+  maximumFractionDigits: 0,
+});
 
 function bacaProfil(nilai: unknown): Profil {
   return nilai === "desain" || nilai === "gaming" ? nilai : "umum";
@@ -47,7 +53,7 @@ async function Rekomendasi({ searchParams }: { searchParams: Params }) {
         className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-end"
       >
         <label className="flex flex-col gap-1 text-sm font-medium">
-          Anggaran maksimal (rupee)
+          Anggaran maksimal (Rp)
           <input
             type="number"
             name="anggaran"
@@ -105,7 +111,7 @@ async function TabelHasil({ anggaran, profil }: { anggaran: number; profil: Prof
         <table className="w-full text-left text-sm">
           <thead>
             <tr className="border-b border-zinc-400">
-              {["#", "Laptop", "Harga (rupee)", "RAM", "Penyimpanan", "Prosesor", "GPU", "Resolusi (piksel)", "Nilai V"].map(
+              {["#", "Laptop", "Harga (Rp)", "RAM", "Penyimpanan", "Prosesor", "GPU", "Resolusi (piksel)", "Nilai V"].map(
                 (judul) => (
                   <th key={judul} className="px-2 py-2">
                     {judul}
@@ -121,7 +127,7 @@ async function TabelHasil({ anggaran, profil }: { anggaran: number; profil: Prof
                 <td className="px-2 py-2 font-medium">
                   {laptop.merek} {laptop.nama}
                 </td>
-                <td className="px-2 py-2">{angka.format(laptop.hargaInr)}</td>
+                <td className="px-2 py-2">{rupiah.format(laptop.hargaRp)}</td>
                 <td className="px-2 py-2">{laptop.ramGb} GB</td>
                 <td className="px-2 py-2">{laptop.penyimpananGb} GB</td>
                 <td className="px-2 py-2">{laptop.prosesor}</td>
@@ -133,6 +139,10 @@ async function TabelHasil({ anggaran, profil }: { anggaran: number; profil: Prof
           </tbody>
         </table>
       </div>
+      <p className="mt-3 text-xs opacity-70">
+        Harga dikonversi dari rupee India dengan kurs 1 INR = Rp {KURS_INR_KE_IDR} ({TANGGAL_KURS}),
+        dibulatkan ke Rp 1.000.
+      </p>
     </section>
   );
 }
