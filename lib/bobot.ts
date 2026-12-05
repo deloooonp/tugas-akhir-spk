@@ -10,6 +10,10 @@ export type Kriteria = (typeof KRITERIA)[number];
 export type Bobot = Record<Kriteria, number>;
 export type Profil = "umum" | "desain" | "gaming";
 
+// Ubah ke false setelah bobot di bawah diganti dengan hasil penilaian pakar.
+// Selama true, halaman menampilkan peringatan bahwa bobot masih sementara.
+export const BOBOT_SEMENTARA = true;
+
 // BOBOT SEMENTARA, hanya untuk menguji aplikasi.
 // Bukan hasil penelitian. Ganti dengan bobot dari penilaian pakar.
 const SAMA_RATA: Bobot = {
