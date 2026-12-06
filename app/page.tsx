@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { BOBOT, BOBOT_SEMENTARA, KRITERIA, type Kriteria, type Profil } from "@/lib/bobot";
-import { ambilLaptop } from "@/lib/data";
+import { ambilLaptop } from "@/data/data";
 import { TANGGAL_KURS, KURS_INR_KE_IDR } from "@/lib/kurs";
 import { hitungSaw } from "@/lib/saw";
 
