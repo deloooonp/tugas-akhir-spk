@@ -50,7 +50,7 @@
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
   --color-accent: var(--accent);
-  --font-sans: var(--font-sans);
+  --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --font-heading: var(--font-sans);
   --color-sidebar-ring: var(--sidebar-ring);
@@ -87,6 +87,50 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* Warna halaman bento. Teks sekunder sengaja #6B6B72 (kontras 5:1 di atas putih),
+   karena token `muted` bawaan hampir putih di mode terang. */
+@theme {
+  --color-bento: #f2f2f4;
+  --color-ink: #111111;
+  --color-neon: #b8f36b;
+  --color-sub: #6b6b72;
+  --color-sub-dark: #a8a8b0;
+  --color-track: #ececef;
+}
+
+/* Slider anggaran. Bagian terisi digambar lewat gradient yang membaca --isi (persen). */
+.rentang {
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    to right,
+    var(--color-ink) var(--isi, 0%),
+    var(--color-track) var(--isi, 0%)
+  );
+  cursor: pointer;
+}
+.rentang::-webkit-slider-thumb {
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: #fff;
+  border: 2px solid var(--color-ink);
+}
+.rentang::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #fff;
+  border: 2px solid var(--color-ink);
+}
+.rentang:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 6px;
 }
 
 @media (prefers-color-scheme: dark) {

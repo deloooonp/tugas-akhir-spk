@@ -15,10 +15,35 @@ export const LABEL_KRITERIA: Record<Kriteria, string> = {
   resolusi: "Resolusi (piksel)",
 };
 
-export const ANGGARAN_MAKS = 1_000_000_000;
-export const PRESET = [
-  5_000_000, 10_000_000, 15_000_000, 20_000_000, 30_000_000,
-];
+// Nama pendek untuk legenda dan panel detail.
+export const NAMA_KRITERIA: Record<Kriteria, string> = {
+  harga: "Harga",
+  ram: "RAM",
+  penyimpanan: "Penyimpanan",
+  prosesor: "Prosesor",
+  gpu: "Kartu grafis",
+  resolusi: "Resolusi layar",
+};
+
+// Warna tiap kriteria, dipakai sama di semua bar supaya mudah dibaca.
+export const WARNA_KRITERIA: Record<Kriteria, string> = {
+  harga: "#111111",
+  ram: "#B8F36B",
+  penyimpanan: "#7FB2FF",
+  prosesor: "#FFB26B",
+  gpu: "#D9A6FF",
+  resolusi: "#C9C9CE",
+};
+
+// Rentang slider anggaran. Batas atas 60 juta mencakup 879 dari 893 laptop;
+// median harga data sekitar 12 juta, jadi rentang lebih lebar membuat anggaran
+// yang umum sulit digeser.
+export const SLIDER = {
+  min: 2_000_000,
+  max: 60_000_000,
+  step: 500_000,
+  awal: 12_000_000,
+};
 
 export const angka = new Intl.NumberFormat("id-ID");
 export const rupiah = new Intl.NumberFormat("id-ID", {
@@ -27,4 +52,20 @@ export const rupiah = new Intl.NumberFormat("id-ID", {
   maximumFractionDigits: 0,
 });
 
-export const juta = (nilai: number) => `${nilai / 1_000_000} juta`;
+/** Angka desimal dengan koma, mis. 0,8421. */
+export const desimal = (nilai: number, digit = 4) =>
+  nilai.toLocaleString("id-ID", {
+    minimumFractionDigits: digit,
+    maximumFractionDigits: digit,
+  });
+
+/** Rupiah dalam juta, mis. "Rp 12 jt" atau "Rp 11,5 jt". */
+export const rupiahJuta = (nilai: number) =>
+  `Rp ${(nilai / 1_000_000).toLocaleString("id-ID", { maximumFractionDigits: 2 })} jt`;
+
+/** 512 menjadi "512 GB", 1024 menjadi "1 TB". */
+export const formatGb = (gb: number) =>
+  gb >= 1024 && gb % 1024 === 0 ? `${gb / 1024} TB` : `${angka.format(gb)} GB`;
+
+/** Nilai V (0 sampai 1) sebagai skor bulat 0 sampai 100 untuk tampilan ringkas. */
+export const skor100 = (v: number) => Math.round(v * 100);

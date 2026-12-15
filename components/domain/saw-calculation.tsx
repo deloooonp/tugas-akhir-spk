@@ -1,4 +1,4 @@
-import { LABEL_KRITERIA, rupiah, angka } from "@/components/domain/constants";
+import { LABEL_KRITERIA, rupiah, angka, desimal } from "@/components/domain/constants";
 import { KRITERIA, type Kriteria, type Bobot } from "@/lib/bobot";
 import type { Nilai } from "@/lib/saw";
 
@@ -19,7 +19,7 @@ export function SawCalculation({ nilai, normal, bobot, v }: SawCalculationProps)
   return (
     <details className="mt-4">
       <summary className="cursor-pointer text-xs font-semibold text-primary outline-none focus-visible:underline">
-        Lihat perhitungan SAW
+        Tabel lengkap
       </summary>
       <div className="mt-3 overflow-x-auto rounded-lg border border-line">
         <table className="w-full min-w-xl text-left text-xs">
@@ -37,16 +37,16 @@ export function SawCalculation({ nilai, normal, bobot, v }: SawCalculationProps)
               <tr key={kriteria} className="border-b border-line last:border-0">
                 <td className="px-3 py-2">{LABEL_KRITERIA[kriteria]}</td>
                 <td className="px-3 py-2">{formatNilai(kriteria, nilai[kriteria])}</td>
-                <td className="px-3 py-2">{normal[kriteria].toFixed(4)}</td>
-                <td className="px-3 py-2">{bobot[kriteria].toFixed(4)}</td>
-                <td className="px-3 py-2">{(bobot[kriteria] * normal[kriteria]).toFixed(4)}</td>
+                <td className="px-3 py-2">{desimal(normal[kriteria])}</td>
+                <td className="px-3 py-2">{desimal(bobot[kriteria])}</td>
+                <td className="px-3 py-2">{desimal(bobot[kriteria] * normal[kriteria])}</td>
               </tr>
             ))}
             <tr className="bg-foreground/[0.04] font-semibold">
               <td className="px-3 py-2" colSpan={4}>
                 V = jumlah (w × r)
               </td>
-              <td className="px-3 py-2">{v.toFixed(4)}</td>
+              <td className="px-3 py-2">{desimal(v)}</td>
             </tr>
           </tbody>
         </table>

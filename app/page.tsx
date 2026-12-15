@@ -1,8 +1,8 @@
 import { Suspense } from "react";
-import { BOBOT_SEMENTARA, type Profil } from "@/lib/bobot";
-import { RecommendationForm } from "@/components/domain/recommendation-form";
-import { ANGGARAN_MAKS, PROFIL, rupiah } from "@/components/domain/constants";
-import { RecommendationResults } from "@/components/domain/recommendation-results";
+import type { Profil } from "@/lib/bobot";
+import { ambilLaptop } from "@/lib/data";
+import { Bento } from "@/components/domain/bento";
+import { SLIDER } from "@/components/domain/constants";
 
 type Params = Promise<{ [key: string]: string | string[] | undefined }>;
 
@@ -10,57 +10,73 @@ function bacaProfil(nilai: unknown): Profil {
   return nilai === "desain" || nilai === "gaming" ? nilai : "umum";
 }
 
+// Anggaran dari URL dipaksa masuk rentang slider dan kelipatan langkahnya.
+function bacaAnggaran(nilai: unknown): number {
+  const angka = typeof nilai === "string" ? Number(nilai) : NaN;
+  if (!Number.isFinite(angka)) return SLIDER.awal;
+  const bulat = Math.round(angka / SLIDER.step) * SLIDER.step;
+  return Math.min(SLIDER.max, Math.max(SLIDER.min, bulat));
+}
+
 export default function Home({ searchParams }: { searchParams: Params }) {
   return (
-    <main className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
-      <header className="max-w-3xl">
-        <h1 className="text-4xl font-bold tracking-[-0.04em] sm:text-5xl">
-          Temukan laptop yang tepat.
-        </h1>
-        <p className="mt-4 max-w-2xl text-base leading-7 text-muted">
-          Masukkan anggaran dan pilih kebutuhan Anda. Sistem meranking laptop
-          dengan metode Simple Additive Weighting (SAW).
-        </p>
-      </header>
-      <Suspense fallback={<p className="mt-8 text-sm text-muted">Memuat...</p>}>
-        <Recommendation searchParams={searchParams} />
-      </Suspense>
+    <main className="min-h-screen flex-1 bg-bento text-ink">
+      <div className="mx-auto w-full max-w-5xl px-4 py-6 sm:px-6 sm:py-10">
+        <header className="mb-5">
+          <h1 className="text-2xl font-medium tracking-tight">
+            Rekomendasi laptop
+          </h1>
+          <p className="mt-1 text-sm text-sub">
+            Geser anggaran dan pilih kebutuhan, peringkat berubah langsung.
+          </p>
+        </header>
+        <Suspense fallback={<Kerangka />}>
+          <Isi searchParams={searchParams} />
+        </Suspense>
+      </div>
     </main>
   );
 }
 
-async function Recommendation({ searchParams }: { searchParams: Params }) {
+async function Isi({ searchParams }: { searchParams: Params }) {
   const params = await searchParams;
-  const profil = bacaProfil(params.profil);
-  const teksAnggaran =
-    typeof params.anggaran === "string" ? params.anggaran : "";
-  const anggaran = Number(teksAnggaran);
-  const valid =
-    Number.isFinite(anggaran) && anggaran > 0 && anggaran <= ANGGARAN_MAKS;
+  const semua = await ambilLaptop();
+
+  // Kirim hanya field yang dipakai UI supaya muatan ke klien tetap kecil.
+  const laptop = semua.map((l) => ({
+    id: l.id,
+    nama: l.nama,
+    merek: l.merek,
+    hargaRp: l.hargaRp,
+    ramGb: l.ramGb,
+    penyimpananGb: l.penyimpananGb,
+    resolusiPiksel: l.resolusiPiksel,
+    prosesor: l.prosesor,
+    gpu: l.gpu,
+  }));
 
   return (
-    <>
-      {BOBOT_SEMENTARA && (
-        <p className="mt-6 rounded-lg border border-amber-500/50 bg-amber-500/10 px-4 py-3 text-sm text-amber-950 dark:text-amber-100">
-          Bobot kriteria masih sementara (sama rata), sehingga ketiga kebutuhan
-          menghasilkan peringkat yang sama.
-        </p>
-      )}
-
-      <RecommendationForm profil={profil} teksAnggaran={teksAnggaran} />
-
-      {teksAnggaran !== "" && !valid && (
-        <p
-          role="alert"
-          className="mt-6 rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm"
-        >
-          Anggaran harus berupa angka lebih dari 0 dan paling besar{" "}
-          {rupiah.format(ANGGARAN_MAKS)}.
-        </p>
-      )}
-      {valid && <RecommendationResults anggaran={anggaran} profil={profil} />}
-    </>
+    <Bento
+      laptop={laptop}
+      anggaranAwal={bacaAnggaran(params.anggaran)}
+      profilAwal={bacaProfil(params.profil)}
+    />
   );
 }
 
-export { PROFIL };
+function Kerangka() {
+  const tile = "animate-pulse rounded-[20px] bg-white";
+  return (
+    <div
+      aria-busy="true"
+      aria-label="Memuat rekomendasi"
+      className="grid grid-cols-1 gap-2.5 md:grid-cols-4"
+    >
+      <div className={`${tile} h-36 md:col-span-2`} />
+      <div className={`${tile} h-36 md:col-span-2`} />
+      <div className={`${tile} h-72 md:col-span-2 md:row-span-2`} />
+      <div className={`${tile} h-32 md:col-span-2`} />
+      <div className={`${tile} h-32 md:col-span-2`} />
+    </div>
+  );
+}
