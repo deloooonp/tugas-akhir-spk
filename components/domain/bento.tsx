@@ -14,15 +14,26 @@ import {
   TileUtama,
 } from "@/components/domain/bento-hasil";
 import { DetailHitungan } from "@/components/domain/detail-hitungan";
+import { LayarAwal } from "@/components/domain/layar-awal";
 import type { LaptopTampil } from "@/components/domain/bento-util";
 
 type BentoProps = {
   laptop: LaptopTampil[];
   anggaranAwal: number;
   profilAwal: Profil;
+  /** True kalau URL sudah membawa pilihan, jadi layar pembuka dilewati. */
+  mulaiDiHasil: boolean;
 };
 
-export function Bento({ laptop, anggaranAwal, profilAwal }: BentoProps) {
+export function Bento({
+  laptop,
+  anggaranAwal,
+  profilAwal,
+  mulaiDiHasil,
+}: BentoProps) {
+  const [tahap, setTahap] = useState<"awal" | "hasil">(
+    mulaiDiHasil ? "hasil" : "awal",
+  );
   const [anggaran, setAnggaran] = useState(anggaranAwal);
   const [profil, setProfil] = useState<Profil>(profilAwal);
   const [sepuluh, setSepuluh] = useState(false);
@@ -46,22 +57,61 @@ export function Bento({ laptop, anggaranAwal, profilAwal }: BentoProps) {
   );
 
   // Simpan pilihan di URL supaya bisa dibagikan, tanpa memicu render ulang server.
+  // Hanya di tahap hasil: geser slider di layar pembuka tidak boleh mengubah alamat.
   const awal = useRef(true);
   useEffect(() => {
     if (awal.current) {
       awal.current = false;
       return;
     }
+    if (tahap !== "hasil") return;
     const query = new URLSearchParams({ anggaran: String(anggaran), profil });
     window.history.replaceState(null, "", `?${query}`);
-  }, [anggaran, profil]);
+  }, [anggaran, profil, tahap]);
+
+  // Pindah dari layar pembuka ke hasil: kembali ke atas dan fokus ke judul.
+  const judul = useRef<HTMLHeadingElement>(null);
+  const tahapSebelumnya = useRef(tahap);
+  useEffect(() => {
+    if (tahapSebelumnya.current === "awal" && tahap === "hasil") {
+      window.scrollTo({ top: 0 });
+      judul.current?.focus();
+    }
+    tahapSebelumnya.current = tahap;
+  }, [tahap]);
 
   const terpilih = hasil.find((h) => h.laptop.id === dipilih) ?? null;
   const [utama, kedua, ketiga, ...sisa] = hasil;
   const lima = sisa.slice(0, 7);
 
+  if (tahap === "awal") {
+    return (
+      <LayarAwal
+        anggaran={anggaran}
+        profil={profil}
+        jumlah={hasil.length}
+        onAnggaran={setAnggaran}
+        onProfil={setProfil}
+        onLanjut={() => setTahap("hasil")}
+      />
+    );
+  }
+
   return (
     <div>
+      <header className="mb-5">
+        <h1
+          ref={judul}
+          tabIndex={-1}
+          className="text-2xl font-medium tracking-tight outline-none"
+        >
+          Rekomendasi laptop
+        </h1>
+        <p className="mt-1 text-sm text-sub">
+          Geser anggaran dan pilih kebutuhan, peringkat berubah langsung.
+        </p>
+      </header>
+
       {BOBOT_SEMENTARA && (
         <p className="mb-3 rounded-2xl bg-amber-100 px-4 py-3 text-sm text-amber-950">
           Bobot kriteria masih sementara (sama rata), sehingga ketiga kebutuhan

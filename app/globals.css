@@ -98,6 +98,14 @@
   --color-sub: #6b6b72;
   --color-sub-dark: #a8a8b0;
   --color-track: #ececef;
+
+  /* Layar pembuka. Teks sekunder #7a4a32 kontrasnya sekitar 6:1 di atas peach. */
+  --color-peach: #ffe6d6;
+  --color-peach-deep: #ffc9a8;
+  --color-peach-soft: #ffd7bd;
+  --color-peach-track: #f2c7aa;
+  --color-cocoa: #2b1810;
+  --color-cocoa-sub: #7a4a32;
 }
 
 /* Slider anggaran. Bagian terisi digambar lewat gradient yang membaca --isi (persen). */
@@ -108,8 +116,8 @@
   border-radius: 9999px;
   background: linear-gradient(
     to right,
-    var(--color-ink) var(--isi, 0%),
-    var(--color-track) var(--isi, 0%)
+    var(--rentang-isi, var(--color-ink)) var(--isi, 0%),
+    var(--rentang-trek, var(--color-track)) var(--isi, 0%)
   );
   cursor: pointer;
 }
@@ -118,19 +126,34 @@
   width: 22px;
   height: 22px;
   border-radius: 9999px;
-  background: #fff;
-  border: 2px solid var(--color-ink);
+  background: var(--rentang-jempol, #fff);
+  border: 2px solid var(--rentang-isi, var(--color-ink));
 }
 .rentang::-moz-range-thumb {
   width: 18px;
   height: 18px;
   border-radius: 9999px;
-  background: #fff;
-  border: 2px solid var(--color-ink);
+  background: var(--rentang-jempol, #fff);
+  border: 2px solid var(--rentang-isi, var(--color-ink));
 }
 .rentang:focus-visible {
-  outline: 2px solid var(--color-ink);
+  outline: 2px solid var(--rentang-isi, var(--color-ink));
   outline-offset: 6px;
+}
+/* Varian layar pembuka: trek peach dan jempol cokelat penuh. */
+.rentang-besar {
+  --rentang-isi: var(--color-cocoa);
+  --rentang-trek: var(--color-peach-track);
+  --rentang-jempol: var(--color-cocoa);
+  height: 8px;
+}
+.rentang-besar::-webkit-slider-thumb {
+  width: 28px;
+  height: 28px;
+}
+.rentang-besar::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
 }
 
 @media (prefers-color-scheme: dark) {

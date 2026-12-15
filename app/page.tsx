@@ -21,15 +21,7 @@ function bacaAnggaran(nilai: unknown): number {
 export default function Home({ searchParams }: { searchParams: Params }) {
   return (
     <main className="min-h-screen flex-1 bg-bento text-ink">
-      <div className="mx-auto w-full max-w-5xl px-4 py-6 sm:px-6 sm:py-10">
-        <header className="mb-5">
-          <h1 className="text-2xl font-medium tracking-tight">
-            Rekomendasi laptop
-          </h1>
-          <p className="mt-1 text-sm text-sub">
-            Geser anggaran dan pilih kebutuhan, peringkat berubah langsung.
-          </p>
-        </header>
+      <div className="mx-auto w-full max-w-5xl px-4 py-6 sm:px-6">
         <Suspense fallback={<Kerangka />}>
           <Isi searchParams={searchParams} />
         </Suspense>
@@ -60,6 +52,7 @@ async function Isi({ searchParams }: { searchParams: Params }) {
       laptop={laptop}
       anggaranAwal={bacaAnggaran(params.anggaran)}
       profilAwal={bacaProfil(params.profil)}
+      mulaiDiHasil={params.anggaran !== undefined || params.profil !== undefined}
     />
   );
 }
