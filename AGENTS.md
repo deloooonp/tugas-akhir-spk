@@ -53,6 +53,8 @@ pnpm db:seed
 - Keep database access in `db/` and data retrieval helpers in `data/` or the documented data module.
 - Run `pnpm lint` and `pnpm uji` after changes to application logic.
 - Do not remove the generated Next.js agent rules above.
+- Put components used by more than one route in `components/`.
+- Put components used by a single route in `app/<route>/components/`; for a route group use `app/(<group>)/components/`.
 
 ## Calculation and scoring
 
