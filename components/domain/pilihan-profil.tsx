@@ -17,13 +17,19 @@ type PilihanProfilProps = {
   varian: "pil" | "segmen";
 };
 
-const FOKUS = "peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2";
+const FOKUS =
+  "peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2";
 
 /**
  * Grup radio native yang disembunyikan secara visual. Pembungkus fieldset dan
  * legend ada di halaman yang memakainya, karena teksnya berbeda.
  */
-export function PilihanProfil({ nama, nilai, onUbah, varian }: PilihanProfilProps) {
+export function PilihanProfil({
+  nama,
+  nilai,
+  onUbah,
+  varian,
+}: PilihanProfilProps) {
   const daftar = Object.keys(PROFIL) as Profil[];
 
   return (

@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { KRITERIA, type Bobot, type Kriteria } from "@/lib/bobot";
 import type { Hasil } from "@/lib/saw";
-import { SawCalculation } from "@/components/domain/saw-calculation";
+import { SawCalculation } from "@/app/hasil/components/saw-calculation";
 import {
   NAMA_KRITERIA,
   WARNA_KRITERIA,
@@ -12,7 +12,7 @@ import {
   formatGb,
   rupiah,
 } from "@/lib/constants";
-import { namaLaptop, type LaptopTampil } from "@/components/domain/bento-util";
+import { namaLaptop, type LaptopTampil } from "@/app/hasil/components/util";
 
 type Item = Hasil<LaptopTampil>;
 
@@ -67,7 +67,10 @@ export function DetailHitungan({ item, bobot, onTutup }: DetailHitunganProps) {
           <div className="flex items-start justify-between gap-4">
             <div className="min-w-0">
               <p className="text-sm text-sub">Kenapa skornya</p>
-              <h2 id="judul-detail" className="text-xl font-medium leading-snug">
+              <h2
+                id="judul-detail"
+                className="text-xl font-medium leading-snug"
+              >
                 {namaLaptop(item.laptop)}
               </h2>
               <p className="mt-1 text-3xl font-medium tabular-nums">
@@ -93,7 +96,9 @@ export function DetailHitungan({ item, bobot, onTutup }: DetailHitunganProps) {
                     {desimal(bobot[k] * item.normal[k])}
                   </span>
                 </div>
-                <p className="truncate text-xs text-sub">{spesifikasi(k, item)}</p>
+                <p className="truncate text-xs text-sub">
+                  {spesifikasi(k, item)}
+                </p>
                 <div
                   role="img"
                   aria-label={`Nilai normalisasi ${desimal(item.normal[k])}`}

@@ -1,10 +1,6 @@
 import { KRITERIA, type Bobot } from "@/lib/bobot";
 import type { Nilai } from "@/lib/saw";
-import {
-  NAMA_KRITERIA,
-  WARNA_KRITERIA,
-  desimal,
-} from "@/lib/constants";
+import { NAMA_KRITERIA, WARNA_KRITERIA, desimal } from "@/lib/constants";
 
 type KontribusiBarProps = {
   normal: Nilai;

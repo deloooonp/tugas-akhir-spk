@@ -1,5 +1,5 @@
 import { KRITERIA, type Bobot, type Kriteria } from "@/lib/bobot";
-import type { Laptop, Nilai } from "@/lib/saw";
+import type { Hasil, Laptop, Nilai } from "@/lib/saw";
 import { NAMA_KRITERIA } from "@/lib/constants";
 
 /** Laptop yang dikirim server ke komponen klien (semua field serializable). */
@@ -26,3 +26,6 @@ export function gabungNama(daftar: Kriteria[]): string {
   if (nama.length === 2) return `${nama[0]} dan ${nama[1]}`;
   return `${nama.slice(0, -1).join(", ")}, dan ${nama[nama.length - 1]}`;
 }
+
+/** Satu baris hasil SAW untuk laptop yang tampil di UI. */
+export type ItemHasil = Hasil<LaptopTampil>;

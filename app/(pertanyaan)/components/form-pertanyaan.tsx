@@ -1,36 +1,34 @@
+"use client";
+
+import { useState } from "react";
+import Form from "next/form";
 import { ArrowRight } from "lucide-react";
 import type { Profil } from "@/lib/bobot";
-import { PROFIL, angka } from "@/lib/constants";
+import { PROFIL, SLIDER, angka } from "@/lib/constants";
 import { PilihanProfil } from "@/components/domain/pilihan-profil";
 import { SliderAnggaran } from "@/components/domain/slider-anggaran";
 
-type LayarAwalProps = {
-  anggaran: number;
-  profil: Profil;
-  jumlah: number;
-  onAnggaran: (nilai: number) => void;
-  onProfil: (nilai: Profil) => void;
-  onLanjut: () => void;
+type FormPertanyaanProps = {
+  /** Harga (rupiah) semua laptop yang bisa diperingkat. */
+  harga: number[];
 };
 
-export function LayarAwal({
-  anggaran,
-  profil,
-  jumlah,
-  onAnggaran,
-  onProfil,
-  onLanjut,
-}: LayarAwalProps) {
+export function FormPertanyaan({ harga }: FormPertanyaanProps) {
+  const [anggaran, setAnggaran] = useState<number>(SLIDER.awal);
+  const [profil, setProfil] = useState<Profil>("umum");
+
+  // Aturan sama dengan hitungSaw: laptop masuk kalau harganya tidak melebihi anggaran.
+  const jumlah = harga.filter((h) => h <= anggaran).length;
   const juta = (anggaran / 1_000_000).toLocaleString("id-ID", {
     maximumFractionDigits: 1,
   });
 
   return (
-    <form
-      onSubmit={(e) => {
-        e.preventDefault();
-        onLanjut();
-      }}
+    // Tanpa onSubmit: <Form> mengubah submit jadi navigasi GET ke /hasil, dan
+    // tetap jalan tanpa JavaScript.
+    <Form
+      action="/hasil"
+      prefetch={false}
       className="relative flex min-h-[calc(100dvh-3rem)] flex-col justify-between gap-10 overflow-hidden rounded-[28px] bg-peach p-6 text-cocoa sm:p-10"
     >
       <span
@@ -45,7 +43,7 @@ export function LayarAwal({
       <h1 className="relative text-base font-medium">Cari laptop</h1>
 
       <div className="relative">
-        <label htmlFor="anggaran-awal" className="text-xl text-cocoa-sub">
+        <label htmlFor="anggaran-pertanyaan" className="text-xl text-cocoa-sub">
           Budget lu berapa?
         </label>
         <p
@@ -58,20 +56,21 @@ export function LayarAwal({
           </span>
         </p>
         <SliderAnggaran
-          id="anggaran-awal"
+          id="anggaran-pertanyaan"
+          nama="anggaran"
           varian="besar"
           className="mt-6 max-w-lg"
           nilai={anggaran}
-          onUbah={onAnggaran}
+          onUbah={setAnggaran}
         />
 
         <fieldset className="mt-10">
           <legend className="text-xl text-cocoa-sub">Buat apa?</legend>
           <div className="mt-3">
             <PilihanProfil
-              nama="profil-awal"
+              nama="profil"
               nilai={profil}
-              onUbah={onProfil}
+              onUbah={setProfil}
               varian="pil"
             />
           </div>
@@ -90,6 +89,6 @@ export function LayarAwal({
           Lihat hasil <ArrowRight className="size-5" aria-hidden="true" />
         </button>
       </div>
-    </form>
+    </Form>
   );
 }

@@ -11,11 +11,17 @@ type SawCalculationProps = {
 
 function formatNilai(kriteria: Kriteria, nilai: number) {
   if (kriteria === "harga") return rupiah.format(nilai);
-  if (kriteria === "ram" || kriteria === "penyimpanan") return `${angka.format(nilai)} GB`;
+  if (kriteria === "ram" || kriteria === "penyimpanan")
+    return `${angka.format(nilai)} GB`;
   return angka.format(nilai);
 }
 
-export function SawCalculation({ nilai, normal, bobot, v }: SawCalculationProps) {
+export function SawCalculation({
+  nilai,
+  normal,
+  bobot,
+  v,
+}: SawCalculationProps) {
   return (
     <details className="mt-4">
       <summary className="cursor-pointer text-xs font-semibold text-primary outline-none focus-visible:underline">
@@ -25,8 +31,17 @@ export function SawCalculation({ nilai, normal, bobot, v }: SawCalculationProps)
         <table className="w-full min-w-xl text-left text-xs">
           <thead className="bg-foreground/[0.04]">
             <tr className="border-b border-line">
-              {["Kriteria", "Nilai (x)", "Normalisasi (r)", "Bobot (w)", "w × r"].map((judul) => (
-                <th key={judul} className="whitespace-nowrap px-3 py-2 font-semibold">
+              {[
+                "Kriteria",
+                "Nilai (x)",
+                "Normalisasi (r)",
+                "Bobot (w)",
+                "w × r",
+              ].map((judul) => (
+                <th
+                  key={judul}
+                  className="whitespace-nowrap px-3 py-2 font-semibold"
+                >
                   {judul}
                 </th>
               ))}
@@ -36,10 +51,14 @@ export function SawCalculation({ nilai, normal, bobot, v }: SawCalculationProps)
             {KRITERIA.map((kriteria) => (
               <tr key={kriteria} className="border-b border-line last:border-0">
                 <td className="px-3 py-2">{LABEL_KRITERIA[kriteria]}</td>
-                <td className="px-3 py-2">{formatNilai(kriteria, nilai[kriteria])}</td>
+                <td className="px-3 py-2">
+                  {formatNilai(kriteria, nilai[kriteria])}
+                </td>
                 <td className="px-3 py-2">{desimal(normal[kriteria])}</td>
                 <td className="px-3 py-2">{desimal(bobot[kriteria])}</td>
-                <td className="px-3 py-2">{desimal(bobot[kriteria] * normal[kriteria])}</td>
+                <td className="px-3 py-2">
+                  {desimal(bobot[kriteria] * normal[kriteria])}
+                </td>
               </tr>
             ))}
             <tr className="bg-foreground/[0.04] font-semibold">
