@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { BOBOT, BOBOT_SEMENTARA, type Profil } from "@/lib/bobot";
 import { KURS_INR_KE_IDR, TANGGAL_KURS } from "@/lib/kurs";
 import { hitungSaw } from "@/lib/saw";
-import { SLIDER, angka } from "@/components/domain/constants";
+import { SLIDER, angka } from "@/lib/constants";
 import { TileAnggaran, TileProfil } from "@/components/domain/bento-input";
 import {
   BarisPeringkat,

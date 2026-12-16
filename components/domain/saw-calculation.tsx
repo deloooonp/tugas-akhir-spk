@@ -1,4 +1,4 @@
-import { LABEL_KRITERIA, rupiah, angka, desimal } from "@/components/domain/constants";
+import { LABEL_KRITERIA, rupiah, angka, desimal } from "@/lib/constants";
 import { KRITERIA, type Kriteria, type Bobot } from "@/lib/bobot";
 import type { Nilai } from "@/lib/saw";
 

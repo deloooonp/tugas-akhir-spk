@@ -37,6 +37,11 @@ function keNilai(l: Laptop): Nilai | null {
   };
 }
 
+/** Laptop dengan prosesor atau GPU yang tidak dikenali tidak ikut peringkat. */
+export function bisaDiperingkat(laptop: Laptop): boolean {
+  return keNilai(laptop) !== null;
+}
+
 /** Saring menurut anggaran (dalam rupiah), lalu rangking dengan SAW. */
 export function hitungSaw<T extends Laptop>(
   daftar: T[],

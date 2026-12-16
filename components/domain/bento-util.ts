@@ -1,6 +1,6 @@
 import { KRITERIA, type Bobot, type Kriteria } from "@/lib/bobot";
 import type { Laptop, Nilai } from "@/lib/saw";
-import { NAMA_KRITERIA } from "@/components/domain/constants";
+import { NAMA_KRITERIA } from "@/lib/constants";
 
 /** Laptop yang dikirim server ke komponen klien (semua field serializable). */
 export type LaptopTampil = Laptop & { merek: string | null };

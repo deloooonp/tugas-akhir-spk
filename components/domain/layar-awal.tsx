@@ -1,12 +1,8 @@
-import { ArrowRight, Brush, GraduationCap, Gamepad2 } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import type { Profil } from "@/lib/bobot";
-import { PROFIL, SLIDER, angka, rupiah } from "@/components/domain/constants";
-
-const IKON = {
-  umum: GraduationCap,
-  desain: Brush,
-  gaming: Gamepad2,
-} satisfies Record<Profil, unknown>;
+import { PROFIL, angka } from "@/lib/constants";
+import { PilihanProfil } from "@/components/domain/pilihan-profil";
+import { SliderAnggaran } from "@/components/domain/slider-anggaran";
 
 type LayarAwalProps = {
   anggaran: number;
@@ -25,7 +21,6 @@ export function LayarAwal({
   onProfil,
   onLanjut,
 }: LayarAwalProps) {
-  const isi = ((anggaran - SLIDER.min) / (SLIDER.max - SLIDER.min)) * 100;
   const juta = (anggaran / 1_000_000).toLocaleString("id-ID", {
     maximumFractionDigits: 1,
   });
@@ -62,41 +57,23 @@ export function LayarAwal({
             jt
           </span>
         </p>
-        <input
+        <SliderAnggaran
           id="anggaran-awal"
-          type="range"
-          className="rentang rentang-besar mt-6 max-w-lg"
-          min={SLIDER.min}
-          max={SLIDER.max}
-          step={SLIDER.step}
-          value={anggaran}
-          style={{ "--isi": `${isi}%` } as React.CSSProperties}
-          aria-valuetext={rupiah.format(anggaran)}
-          onChange={(e) => onAnggaran(Number(e.target.value))}
+          varian="besar"
+          className="mt-6 max-w-lg"
+          nilai={anggaran}
+          onUbah={onAnggaran}
         />
 
         <fieldset className="mt-10">
           <legend className="text-xl text-cocoa-sub">Buat apa?</legend>
-          <div className="mt-3 flex flex-wrap gap-2.5">
-            {(Object.keys(PROFIL) as Profil[]).map((nilai) => {
-              const Ikon = IKON[nilai];
-              return (
-                <label key={nilai} className="cursor-pointer">
-                  <input
-                    type="radio"
-                    name="profil-awal"
-                    value={nilai}
-                    checked={profil === nilai}
-                    onChange={() => onProfil(nilai)}
-                    className="peer sr-only"
-                  />
-                  <span className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-base transition peer-checked:bg-cocoa peer-checked:text-peach peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-cocoa">
-                    <Ikon className="size-5" aria-hidden="true" />
-                    {PROFIL[nilai].label}
-                  </span>
-                </label>
-              );
-            })}
+          <div className="mt-3">
+            <PilihanProfil
+              nama="profil-awal"
+              nilai={profil}
+              onUbah={onProfil}
+              varian="pil"
+            />
           </div>
           <p className="mt-3 text-sm text-cocoa-sub">{PROFIL[profil].ket}</p>
         </fieldset>

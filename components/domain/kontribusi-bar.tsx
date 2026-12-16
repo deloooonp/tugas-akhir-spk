@@ -4,7 +4,7 @@ import {
   NAMA_KRITERIA,
   WARNA_KRITERIA,
   desimal,
-} from "@/components/domain/constants";
+} from "@/lib/constants";
 
 type KontribusiBarProps = {
   normal: Nilai;

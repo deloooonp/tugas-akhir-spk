@@ -11,7 +11,7 @@ import {
   desimal,
   formatGb,
   rupiah,
-} from "@/components/domain/constants";
+} from "@/lib/constants";
 import { namaLaptop, type LaptopTampil } from "@/components/domain/bento-util";
 
 type Item = Hasil<LaptopTampil>;

@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import type { Profil } from "@/lib/bobot";
 import { ambilLaptop } from "@/lib/data";
 import { Bento } from "@/components/domain/bento";
-import { SLIDER } from "@/components/domain/constants";
+import { SLIDER } from "@/lib/constants";
 
 type Params = Promise<{ [key: string]: string | string[] | undefined }>;
 

@@ -10,7 +10,7 @@ import {
   rupiah,
   rupiahJuta,
   skor100,
-} from "@/components/domain/constants";
+} from "@/lib/constants";
 import {
   gabungNama,
   kontributorTeratas,

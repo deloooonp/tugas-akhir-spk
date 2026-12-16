@@ -1,7 +1,7 @@
 // Uji perhitungan SAW: bandingkan hasil hitungSaw dengan hitungan manual
 // pada 5 laptop contoh. Jalankan: pnpm uji
 import assert from "node:assert/strict";
-import { hitungSaw, type Laptop } from "@/lib/saw";
+import { bisaDiperingkat, hitungSaw, type Laptop } from "@/lib/saw";
 import type { Bobot } from "@/lib/bobot";
 
 const bobot: Bobot = {
@@ -122,6 +122,22 @@ assert.deepEqual(
   urut,
 );
 assert.deepEqual(hitungSaw(data, bobot, 1_000_000), []);
+// bisaDiperingkat harus konsisten dengan penyaringan di hitungSaw
+assert.ok(data.every(bisaDiperingkat));
+assert.equal(
+  bisaDiperingkat(
+    mk(
+      9,
+      5_000_000,
+      8,
+      256,
+      "Prosesor Tak Dikenal",
+      "Intel UHD Graphics",
+      2_073_600,
+    ),
+  ),
+  false,
+);
 console.log(
   "Semua uji lolos. Urutan:",
   hasil.map((h) => h.laptop.id).join(" > "),
