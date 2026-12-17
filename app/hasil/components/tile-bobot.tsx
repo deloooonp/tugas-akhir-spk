@@ -5,12 +5,13 @@ import {
   WARNA_KRITERIA,
   desimal,
 } from "@/lib/constants";
+import { Card } from "@/components/ui/card";
 
 type TileBobotProps = { bobot: Bobot; profil: Profil };
 
 export function TileBobot({ bobot, profil }: TileBobotProps) {
   return (
-    <section className="rounded-[20px] bg-white p-5 md:col-span-4">
+    <Card variant="bento" className="block md:col-span-4">
       <h2 className="text-sm text-sub">
         Bobot kriteria profil {PROFIL[profil].label}
       </h2>
@@ -40,6 +41,6 @@ export function TileBobot({ bobot, profil }: TileBobotProps) {
           </li>
         ))}
       </ul>
-    </section>
+    </Card>
   );
 }

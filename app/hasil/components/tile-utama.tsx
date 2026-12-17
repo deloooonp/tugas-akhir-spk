@@ -1,4 +1,6 @@
 import type { Bobot } from "@/lib/bobot";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { formatGb, rupiah, skor100 } from "@/lib/constants";
 import {
   gabungNama,
@@ -21,9 +23,7 @@ export function TileUtama({ item, bobot, onBuka }: TileUtamaProps) {
 
   return (
     <section className="flex min-h-72 flex-col justify-between gap-6 rounded-[20px] bg-ink p-5 text-white md:col-span-2 md:row-span-2">
-      <p className="w-fit rounded-full bg-neon px-3 py-1 text-xs font-medium text-ink">
-        Paling cocok
-      </p>
+      <Badge variant="neon">Paling cocok</Badge>
 
       <div className="flex items-center gap-5">
         <svg
@@ -83,13 +83,15 @@ export function TileUtama({ item, bobot, onBuka }: TileUtamaProps) {
         <p className="mt-3 text-sm text-sub-dark">
           Paling menyumbang skor: {gabungNama(unggulan)}
         </p>
-        <button
+        <Button
           type="button"
+          variant="neon"
+          size="text"
           onClick={onBuka}
-          className="mt-3 text-sm font-medium text-neon underline-offset-4 hover:underline focus-visible:underline"
+          className="mt-3 flex h-[22px] w-fit items-start"
         >
           Lihat hitungan <span aria-hidden="true">→</span>
-        </button>
+        </Button>
       </div>
     </section>
   );
@@ -97,8 +99,8 @@ export function TileUtama({ item, bobot, onBuka }: TileUtamaProps) {
 
 function Chip({ children }: { children: React.ReactNode }) {
   return (
-    <li className="max-w-full truncate rounded-full bg-[#2c2c30] px-3 py-1">
+    <Badge render={<li />} variant="chip">
       {children}
-    </li>
+    </Badge>
   );
 }

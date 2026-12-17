@@ -5,6 +5,7 @@ import Form from "next/form";
 import { ArrowRight } from "lucide-react";
 import type { Profil } from "@/lib/bobot";
 import { PROFIL, SLIDER, angka } from "@/lib/constants";
+import { Button } from "@/components/ui/button";
 import { PilihanProfil } from "@/components/domain/pilihan-profil";
 import { SliderAnggaran } from "@/components/domain/slider-anggaran";
 
@@ -88,12 +89,9 @@ export function FormPertanyaan({ harga }: FormPertanyaanProps) {
           <p className="text-sm text-cocoa-sub" aria-live="polite">
             {angka.format(jumlah)} laptop masuk anggaran ini
           </p>
-          <button
-            type="submit"
-            className="inline-flex items-center gap-2 rounded-full bg-cocoa px-8 py-3.5 text-base font-medium text-peach focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cocoa"
-          >
+          <Button type="submit" variant="cocoa" size="pill-lg">
             Lihat hasil <ArrowRight className="size-5" aria-hidden="true" />
-          </button>
+          </Button>
         </div>
       </div>
     </Form>

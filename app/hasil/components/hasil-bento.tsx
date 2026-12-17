@@ -2,6 +2,14 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@/components/ui/collapsible";
 import { BOBOT, BOBOT_SEMENTARA, type Profil } from "@/lib/bobot";
 import { KURS_INR_KE_IDR, TANGGAL_KURS } from "@/lib/kurs";
 import { hitungSaw } from "@/lib/saw";
@@ -89,17 +97,26 @@ export function HasilBento({
         </div>
         <Link
           href="/"
-          className="shrink-0 rounded-full px-3 py-1.5 text-sm text-sub underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+          className={buttonVariants({
+            variant: "sub",
+            size: "text",
+            className: "shrink-0 px-3 py-1.5",
+          })}
         >
           Mulai ulang
         </Link>
       </header>
 
       {BOBOT_SEMENTARA && (
-        <p className="mb-3 rounded-2xl bg-amber-100 px-4 py-3 text-sm text-amber-950">
-          Bobot kriteria masih sementara (sama rata), sehingga ketiga kebutuhan
-          menghasilkan peringkat yang sama.
-        </p>
+        <Alert
+          role="status"
+          className="mb-3 rounded-2xl border-0 bg-amber-100 px-4 py-3 text-amber-950"
+        >
+          <AlertDescription className="text-wrap text-amber-950 md:text-wrap">
+            Bobot kriteria masih sementara (sama rata), sehingga ketiga
+            kebutuhan menghasilkan peringkat yang sama.
+          </AlertDescription>
+        </Alert>
       )}
 
       <div className="grid grid-cols-1 gap-2.5 md:grid-cols-4">
@@ -110,21 +127,25 @@ export function HasilBento({
         />
         <TileProfil profil={profil} onUbah={setProfil} />
 
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-[20px] bg-white px-5 py-3 md:col-span-4">
+        <Card
+          variant="bento"
+          className="flex-row flex-wrap items-center justify-between gap-3 px-5 py-3 md:col-span-4"
+        >
           <p className="text-sm text-sub" aria-live="polite">
             {belumDiterapkan
               ? "Perubahan belum diterapkan"
               : "Hasil sesuai pilihan di atas"}
           </p>
-          <button
+          <Button
             type="button"
+            variant="ink"
+            size="pill"
             disabled={!belumDiterapkan}
             onClick={perbarui}
-            className="rounded-full bg-ink px-6 py-2.5 text-sm font-medium text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink disabled:cursor-not-allowed disabled:bg-track disabled:text-sub"
           >
             Perbarui hasil
-          </button>
-        </div>
+          </Button>
+        </Card>
 
         {utama ? (
           <>
@@ -158,36 +179,29 @@ export function HasilBento({
       </div>
 
       {lima.length > 0 && (
-        <div className="mt-5 text-center">
-          <button
-            type="button"
-            aria-expanded={sepuluh}
-            aria-controls="top-10"
-            onClick={() => setSepuluh((buka) => !buka)}
-            className="rounded-full bg-ink px-6 py-2.5 text-sm font-medium text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+        <Collapsible open={sepuluh} onOpenChange={setSepuluh}>
+          <div className="mt-5 text-center">
+            <CollapsibleTrigger
+              render={<Button type="button" variant="ink" size="pill" />}
+            >
+              {sepuluh ? "Sembunyikan" : "Lihat 10 teratas"}
+            </CollapsibleTrigger>
+          </div>
+          <CollapsibleContent
+            render={<ol className="mt-4 flex flex-col gap-1.5" start={4} />}
           >
-            {sepuluh ? "Sembunyikan" : "Lihat 10 teratas"}
-          </button>
-        </div>
+            {lima.map((item, i) => (
+              <BarisPeringkat
+                key={item.laptop.id}
+                item={item}
+                bobot={bobot}
+                peringkat={i + 4}
+                onBuka={() => setDipilih(item.laptop.id)}
+              />
+            ))}
+          </CollapsibleContent>
+        </Collapsible>
       )}
-
-      <ol
-        id="top-10"
-        hidden={!sepuluh}
-        className="mt-4 flex flex-col gap-1.5"
-        start={4}
-      >
-        {sepuluh &&
-          lima.map((item, i) => (
-            <BarisPeringkat
-              key={item.laptop.id}
-              item={item}
-              bobot={bobot}
-              peringkat={i + 4}
-              onBuka={() => setDipilih(item.laptop.id)}
-            />
-          ))}
-      </ol>
 
       {hasil.length > 0 && hasil.length < 10 && (
         <p className="mt-4 text-center text-sm text-sub">

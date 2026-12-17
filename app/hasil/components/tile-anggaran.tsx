@@ -1,4 +1,5 @@
 import { SLIDER, angka, rupiahJuta } from "@/lib/constants";
+import { Card } from "@/components/ui/card";
 import { SliderAnggaran } from "@/components/domain/slider-anggaran";
 
 type TileAnggaranProps = {
@@ -9,7 +10,7 @@ type TileAnggaranProps = {
 
 export function TileAnggaran({ anggaran, jumlah, onUbah }: TileAnggaranProps) {
   return (
-    <section className="rounded-[20px] bg-white p-5 md:col-span-2">
+    <Card variant="bento" className="block md:col-span-2">
       <div className="flex items-baseline justify-between gap-3">
         <label htmlFor="anggaran" className="text-sm text-sub">
           Anggaran
@@ -31,6 +32,6 @@ export function TileAnggaran({ anggaran, jumlah, onUbah }: TileAnggaranProps) {
         <span>{rupiahJuta(SLIDER.min)}</span>
         <span>{rupiahJuta(SLIDER.max)}</span>
       </div>
-    </section>
+    </Card>
   );
 }
