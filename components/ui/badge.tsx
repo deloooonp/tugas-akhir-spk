@@ -18,6 +18,9 @@ const badgeVariants = cva(
         ghost:
           "hover:bg-muted hover:text-muted-foreground dark:hover:bg-muted/50",
         link: "text-primary underline-offset-4 hover:underline",
+        // Varian desain bento.
+        neon: "h-auto border-0 bg-neon px-3 py-1 text-ink",
+        chip: "h-auto max-w-full justify-start truncate border-0 bg-[#2c2c30] px-3 py-1 font-normal text-white",
       },
     },
     defaultVariants: {
