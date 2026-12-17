@@ -29,65 +29,72 @@ export function FormPertanyaan({ harga }: FormPertanyaanProps) {
     <Form
       action="/hasil"
       prefetch={false}
-      className="relative flex min-h-[calc(100dvh-3rem)] flex-col justify-between gap-10 overflow-hidden rounded-[28px] bg-peach p-6 text-cocoa sm:p-10"
+      className="relative flex min-h-dvh flex-col overflow-hidden bg-peach text-cocoa"
     >
       <span
         aria-hidden="true"
-        className="absolute -right-16 -top-16 size-56 rounded-full bg-peach-deep sm:size-72"
+        className="absolute -right-24 -top-24 size-64 rounded-full bg-peach-deep sm:size-96"
       />
       <span
         aria-hidden="true"
-        className="absolute -bottom-14 right-24 size-32 rounded-full bg-peach-soft"
+        className="absolute -bottom-20 right-32 size-40 rounded-full bg-peach-soft sm:size-56"
       />
 
-      <h1 className="relative text-base font-medium">Cari laptop</h1>
+      <div className="relative mx-auto flex w-full max-w-5xl flex-1 flex-col justify-between gap-10 px-6 py-8 sm:px-10 sm:py-12">
+        <h1 className="text-base font-medium">Cari laptop</h1>
 
-      <div className="relative">
-        <label htmlFor="anggaran-pertanyaan" className="text-xl text-cocoa-sub">
-          Budget lu berapa?
-        </label>
-        <p
-          className="mt-1 font-medium leading-none tracking-[-0.06em] tabular-nums"
-          aria-hidden="true"
-        >
-          <span className="text-[5.5rem] sm:text-[7rem]">{juta}</span>
-          <span className="ml-1 text-3xl font-normal tracking-normal sm:text-4xl">
-            jt
-          </span>
-        </p>
-        <SliderAnggaran
-          id="anggaran-pertanyaan"
-          nama="anggaran"
-          varian="besar"
-          className="mt-6 max-w-lg"
-          nilai={anggaran}
-          onUbah={setAnggaran}
-        />
+        <div>
+          <label
+            htmlFor="anggaran-pertanyaan"
+            className="text-xl text-cocoa-sub"
+          >
+            Budget lu berapa?
+          </label>
+          <p
+            className="mt-1 font-medium leading-none tracking-[-0.06em] tabular-nums"
+            aria-hidden="true"
+          >
+            <span className="text-[5.5rem] sm:text-[8rem] lg:text-[10rem]">
+              {juta}
+            </span>
+            <span className="ml-1 text-3xl font-normal tracking-normal sm:text-5xl">
+              jt
+            </span>
+          </p>
+          <SliderAnggaran
+            id="anggaran-pertanyaan"
+            nama="anggaran"
+            varian="besar"
+            className="mt-8 max-w-xl"
+            nilai={anggaran}
+            onUbah={setAnggaran}
+          />
 
-        <fieldset className="mt-10">
-          <legend className="text-xl text-cocoa-sub">Buat apa?</legend>
-          <div className="mt-3">
-            <PilihanProfil
-              nama="profil"
-              nilai={profil}
-              onUbah={setProfil}
-              varian="pil"
-            />
-          </div>
-          <p className="mt-3 text-sm text-cocoa-sub">{PROFIL[profil].ket}</p>
-        </fieldset>
-      </div>
+          <fieldset className="mt-12">
+            <legend className="text-xl text-cocoa-sub">Buat apa?</legend>
+            <div className="mt-3">
+              <PilihanProfil
+                nama="profil"
+                nilai={profil}
+                onUbah={setProfil}
+                varian="pil"
+              />
+            </div>
+            <p className="mt-3 text-sm text-cocoa-sub">{PROFIL[profil].ket}</p>
+          </fieldset>
+        </div>
 
-      <div className="relative flex flex-wrap items-center justify-between gap-4">
-        <p className="text-sm text-cocoa-sub" aria-live="polite">
-          {angka.format(jumlah)} laptop masuk anggaran ini
-        </p>
-        <button
-          type="submit"
-          className="inline-flex items-center gap-2 rounded-full bg-cocoa px-8 py-3.5 text-base font-medium text-peach focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cocoa"
-        >
-          Lihat hasil <ArrowRight className="size-5" aria-hidden="true" />
-        </button>
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <p className="text-sm text-cocoa-sub" aria-live="polite">
+            {angka.format(jumlah)} laptop masuk anggaran ini
+          </p>
+          <button
+            type="submit"
+            className="inline-flex items-center gap-2 rounded-full bg-cocoa px-8 py-3.5 text-base font-medium text-peach focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cocoa"
+          >
+            Lihat hasil <ArrowRight className="size-5" aria-hidden="true" />
+          </button>
+        </div>
       </div>
     </Form>
   );

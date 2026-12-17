@@ -41,7 +41,7 @@ export const WARNA_KRITERIA: Record<Kriteria, string> = {
 export const SLIDER = {
   min: 2_000_000,
   max: 60_000_000,
-  step: 500_000,
+  step: 1_000_000,
   awal: 12_000_000,
 };
 
