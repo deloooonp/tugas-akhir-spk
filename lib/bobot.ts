@@ -15,18 +15,16 @@ export type Profil = "umum" | "desain" | "gaming";
 export const BOBOT_SEMENTARA = true;
 
 // BOBOT SEMENTARA, hanya untuk menguji aplikasi.
-// Bukan hasil penelitian. Ganti dengan bobot dari penilaian pakar.
-const SAMA_RATA: Bobot = {
-  harga: 1 / 6,
-  ram: 1 / 6,
-  penyimpanan: 1 / 6,
-  prosesor: 1 / 6,
-  gpu: 1 / 6,
-  resolusi: 1 / 6,
-};
+// Urutan di bawah tebakan penulis, bukan hasil penelitian.
+// Ganti ketiga urutan dengan peringkat dari pakar.
+const ROC = [0.4083, 0.2417, 0.1583, 0.1028, 0.0611, 0.0278];
+
+// Urutan dari kriteria terpenting ke paling tidak penting.
+const dari = (urutan: Kriteria[]): Bobot =>
+  Object.fromEntries(urutan.map((k, i) => [k, ROC[i]])) as Bobot;
 
 export const BOBOT: Record<Profil, Bobot> = {
-  umum: SAMA_RATA,
-  desain: SAMA_RATA,
-  gaming: SAMA_RATA,
+  umum: dari(["harga", "ram", "prosesor", "penyimpanan", "gpu", "resolusi"]),
+  desain: dari(["prosesor", "ram", "gpu", "resolusi", "penyimpanan", "harga"]),
+  gaming: dari(["gpu", "prosesor", "ram", "harga", "penyimpanan", "resolusi"]),
 };
